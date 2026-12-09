@@ -1,0 +1,3 @@
+# Collapse generated code in GitHub diffs and language stats.
+*.g.dart linguist-generated=true
+*.freezed.dart linguist-generated=true
