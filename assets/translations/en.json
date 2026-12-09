@@ -3,6 +3,7 @@
     "title": "Notice Board"
   },
   "common": {
+    "refresh": "Refresh notices",
     "retry": "Retry",
     "undo": "Undo"
   },
@@ -25,6 +26,7 @@
     "general": "General"
   },
   "states": {
+    "loading": "Loading notices",
     "empty_title": "No notices yet",
     "empty_message": "New notices from your school show up here",
     "caught_up_title": "You're all caught up",

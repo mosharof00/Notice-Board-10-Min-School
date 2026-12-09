@@ -5,6 +5,7 @@
 abstract class LocaleKeys {
   static const app_title = 'app.title';
   static const app = 'app';
+  static const common_refresh = 'common.refresh';
   static const common_retry = 'common.retry';
   static const common_undo = 'common.undo';
   static const common = 'common';
@@ -20,6 +21,7 @@ abstract class LocaleKeys {
   static const category_classes = 'category.classes';
   static const category_general = 'category.general';
   static const category = 'category';
+  static const states_loading = 'states.loading';
   static const states_empty_title = 'states.empty_title';
   static const states_empty_message = 'states.empty_message';
   static const states_caught_up_title = 'states.caught_up_title';
