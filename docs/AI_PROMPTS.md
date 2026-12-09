@@ -128,3 +128,7 @@ Next is phase 2: the mock API, with the 12 notices in English and Bangla, read f
 > `Ok go for the next phase, but make sre test it yourself too. `
 
 > Ok go for the next phase, but make sre test it yourself too. Also, commit them every little feature with a simple plain single line text.
+
+## 6. Phase 4
+
+> Go ahead
