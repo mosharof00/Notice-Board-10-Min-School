@@ -44,6 +44,33 @@ void main() {
     expect(unread(), 1);
   });
 
+  test('mark unread is optimistic, deduplicated, and rolls back', () async {
+    final save = Completer<void>();
+    repository.onUnread = (_) => save.future;
+    final unreadSave = controller.markUnread('holiday');
+
+    expect(unread(), 3);
+    expect(await controller.markUnread('holiday'), NoticeActionResult.ignored);
+    expect(await controller.markRead('holiday'), NoticeActionResult.ignored);
+    expect(repository.unreadCalls, ['holiday']);
+
+    save.completeError(const NetworkFailure());
+    expect(await unreadSave, NoticeActionResult.failed);
+    expect(unread(), 2);
+
+    repository.onUnread = null;
+    expect(
+      await controller.markUnread('holiday'),
+      NoticeActionResult.succeeded,
+    );
+    expect(unread(), 3);
+  });
+
+  test('mark unread ignores a notice that is already unread', () async {
+    expect(await controller.markUnread('exam'), NoticeActionResult.ignored);
+    expect(repository.unreadCalls, isEmpty);
+  });
+
   test(
     'a later successful bulk save covers a pending individual failure',
     () async {

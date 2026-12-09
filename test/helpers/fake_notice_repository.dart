@@ -57,10 +57,12 @@ class FakeNoticeRepository implements NoticeRepository {
   Future<NoticeFeed> Function()? onFetch;
   Future<void> Function(String)? onRead;
   Future<void> Function(Set<String>)? onMarkAll;
+  Future<void> Function(String)? onUnread;
 
   int fetches = 0;
   final readCalls = <String>[];
   final markAllCalls = <Set<String>>[];
+  final unreadCalls = <String>[];
 
   @override
   Future<NoticeFeed> fetchNotices() async {
@@ -84,7 +86,11 @@ class FakeNoticeRepository implements NoticeRepository {
   }
 
   @override
-  Future<void> markAsUnread(String id) async => _setRead({id}, isRead: false);
+  Future<void> markAsUnread(String id) async {
+    unreadCalls.add(id);
+    await onUnread?.call(id);
+    _setRead({id}, isRead: false);
+  }
 
   void _setRead(Set<String> ids, {required bool isRead}) {
     feed = feed.copyWith(

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NoticesState {
 
- NoticeFeed get feed; Map<String, Object> get pendingReads; Set<String> get pendingBulkIds; bool get isRefreshing;
+ NoticeFeed get feed; Map<String, Object> get pendingReads; Map<String, Object> get pendingUnreads; Set<String> get pendingBulkIds; bool get isRefreshing;
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $NoticesStateCopyWith<NoticesState> get copyWith => _$NoticesStateCopyWithImpl<N
 @override
 bool operator ==(Object other) {
   final _this = this as NoticesState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&(identical(other.feed, _this.feed) || other.feed == _this.feed)&&const DeepCollectionEquality().equals(other.pendingReads, _this.pendingReads)&&const DeepCollectionEquality().equals(other.pendingBulkIds, _this.pendingBulkIds)&&(identical(other.isRefreshing, _this.isRefreshing) || other.isRefreshing == _this.isRefreshing));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoticesState&&(identical(other.feed, _this.feed) || other.feed == _this.feed)&&const DeepCollectionEquality().equals(other.pendingReads, _this.pendingReads)&&const DeepCollectionEquality().equals(other.pendingUnreads, _this.pendingUnreads)&&const DeepCollectionEquality().equals(other.pendingBulkIds, _this.pendingBulkIds)&&(identical(other.isRefreshing, _this.isRefreshing) || other.isRefreshing == _this.isRefreshing));
 }
 
 
 @override
 int get hashCode {
   final _this = this as NoticesState;
-  return Object.hash(runtimeType,_this.feed,const DeepCollectionEquality().hash(_this.pendingReads),const DeepCollectionEquality().hash(_this.pendingBulkIds),_this.isRefreshing);
+  return Object.hash(runtimeType,_this.feed,const DeepCollectionEquality().hash(_this.pendingReads),const DeepCollectionEquality().hash(_this.pendingUnreads),const DeepCollectionEquality().hash(_this.pendingBulkIds),_this.isRefreshing);
 }
 
 @override
 String toString() {
   final _this = this as NoticesState;
-  return 'NoticesState(feed: ${_this.feed}, pendingReads: ${_this.pendingReads}, pendingBulkIds: ${_this.pendingBulkIds}, isRefreshing: ${_this.isRefreshing})';
+  return 'NoticesState(feed: ${_this.feed}, pendingReads: ${_this.pendingReads}, pendingUnreads: ${_this.pendingUnreads}, pendingBulkIds: ${_this.pendingBulkIds}, isRefreshing: ${_this.isRefreshing})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $NoticesStateCopyWith<$Res>  {
   factory $NoticesStateCopyWith(NoticesState value, $Res Function(NoticesState) _then) = _$NoticesStateCopyWithImpl;
 @useResult
 $Res call({
- NoticeFeed feed, Map<String, Object> pendingReads, Set<String> pendingBulkIds, bool isRefreshing
+ NoticeFeed feed, Map<String, Object> pendingReads, Map<String, Object> pendingUnreads, Set<String> pendingBulkIds, bool isRefreshing
 });
 
 
@@ -68,10 +68,11 @@ class _$NoticesStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? feed = null,Object? pendingReads = null,Object? pendingBulkIds = null,Object? isRefreshing = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? feed = null,Object? pendingReads = null,Object? pendingUnreads = null,Object? pendingBulkIds = null,Object? isRefreshing = null,}) {
   return _then(NoticesState(
 feed: null == feed ? _self.feed : feed // ignore: cast_nullable_to_non_nullable
 as NoticeFeed,pendingReads: null == pendingReads ? _self.pendingReads : pendingReads // ignore: cast_nullable_to_non_nullable
+as Map<String, Object>,pendingUnreads: null == pendingUnreads ? _self.pendingUnreads : pendingUnreads // ignore: cast_nullable_to_non_nullable
 as Map<String, Object>,pendingBulkIds: null == pendingBulkIds ? _self.pendingBulkIds : pendingBulkIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -168,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NoticeFeed feed,  Map<String, Object> pendingReads,  Set<String> pendingBulkIds,  bool isRefreshing)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NoticeFeed feed,  Map<String, Object> pendingReads,  Map<String, Object> pendingUnreads,  Set<String> pendingBulkIds,  bool isRefreshing)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NoticesState() when $default != null:
-return $default(_that.feed,_that.pendingReads,_that.pendingBulkIds,_that.isRefreshing);case _:
+return $default(_that.feed,_that.pendingReads,_that.pendingUnreads,_that.pendingBulkIds,_that.isRefreshing);case _:
   return orElse();
 
 }
@@ -189,10 +190,10 @@ return $default(_that.feed,_that.pendingReads,_that.pendingBulkIds,_that.isRefre
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NoticeFeed feed,  Map<String, Object> pendingReads,  Set<String> pendingBulkIds,  bool isRefreshing)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NoticeFeed feed,  Map<String, Object> pendingReads,  Map<String, Object> pendingUnreads,  Set<String> pendingBulkIds,  bool isRefreshing)  $default,) {final _that = this;
 switch (_that) {
 case _NoticesState():
-return $default(_that.feed,_that.pendingReads,_that.pendingBulkIds,_that.isRefreshing);case _:
+return $default(_that.feed,_that.pendingReads,_that.pendingUnreads,_that.pendingBulkIds,_that.isRefreshing);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -209,10 +210,10 @@ return $default(_that.feed,_that.pendingReads,_that.pendingBulkIds,_that.isRefre
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NoticeFeed feed,  Map<String, Object> pendingReads,  Set<String> pendingBulkIds,  bool isRefreshing)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NoticeFeed feed,  Map<String, Object> pendingReads,  Map<String, Object> pendingUnreads,  Set<String> pendingBulkIds,  bool isRefreshing)?  $default,) {final _that = this;
 switch (_that) {
 case _NoticesState() when $default != null:
-return $default(_that.feed,_that.pendingReads,_that.pendingBulkIds,_that.isRefreshing);case _:
+return $default(_that.feed,_that.pendingReads,_that.pendingUnreads,_that.pendingBulkIds,_that.isRefreshing);case _:
   return null;
 
 }
@@ -224,7 +225,7 @@ return $default(_that.feed,_that.pendingReads,_that.pendingBulkIds,_that.isRefre
 
 
 class _NoticesState extends NoticesState {
-  const _NoticesState({required this.feed,  Map<String, Object> pendingReads = const {},  Set<String> pendingBulkIds = const {}, this.isRefreshing = false}): _pendingReads = pendingReads,_pendingBulkIds = pendingBulkIds,super._();
+  const _NoticesState({required this.feed,  Map<String, Object> pendingReads = const {},  Map<String, Object> pendingUnreads = const {},  Set<String> pendingBulkIds = const {}, this.isRefreshing = false}): _pendingReads = pendingReads,_pendingUnreads = pendingUnreads,_pendingBulkIds = pendingBulkIds,super._();
   
 
 @override final  NoticeFeed feed;
@@ -233,6 +234,13 @@ class _NoticesState extends NoticesState {
   if (_pendingReads is EqualUnmodifiableMapView) return _pendingReads;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableMapView(_pendingReads);
+}
+
+ final  Map<String, Object> _pendingUnreads;
+@override@JsonKey() Map<String, Object> get pendingUnreads {
+  if (_pendingUnreads is EqualUnmodifiableMapView) return _pendingUnreads;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_pendingUnreads);
 }
 
  final  Set<String> _pendingBulkIds;
@@ -254,18 +262,18 @@ _$NoticesStateCopyWith<_NoticesState> get copyWith => __$NoticesStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&(identical(other.feed, feed) || other.feed == feed)&&const DeepCollectionEquality().equals(other.pendingReads, _pendingReads)&&const DeepCollectionEquality().equals(other.pendingBulkIds, _pendingBulkIds)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NoticesState&&(identical(other.feed, feed) || other.feed == feed)&&const DeepCollectionEquality().equals(other.pendingReads, _pendingReads)&&const DeepCollectionEquality().equals(other.pendingUnreads, _pendingUnreads)&&const DeepCollectionEquality().equals(other.pendingBulkIds, _pendingBulkIds)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,feed,const DeepCollectionEquality().hash(_pendingReads),const DeepCollectionEquality().hash(_pendingBulkIds),isRefreshing);
+    return Object.hash(runtimeType,feed,const DeepCollectionEquality().hash(_pendingReads),const DeepCollectionEquality().hash(_pendingUnreads),const DeepCollectionEquality().hash(_pendingBulkIds),isRefreshing);
 }
 
 @override
 String toString() {
-    return 'NoticesState(feed: $feed, pendingReads: $pendingReads, pendingBulkIds: $pendingBulkIds, isRefreshing: $isRefreshing)';
+    return 'NoticesState(feed: $feed, pendingReads: $pendingReads, pendingUnreads: $pendingUnreads, pendingBulkIds: $pendingBulkIds, isRefreshing: $isRefreshing)';
 }
 
 
@@ -276,7 +284,7 @@ abstract mixin class _$NoticesStateCopyWith<$Res> implements $NoticesStateCopyWi
   factory _$NoticesStateCopyWith(_NoticesState value, $Res Function(_NoticesState) _then) = __$NoticesStateCopyWithImpl;
 @override @useResult
 $Res call({
- NoticeFeed feed, Map<String, Object> pendingReads, Set<String> pendingBulkIds, bool isRefreshing
+ NoticeFeed feed, Map<String, Object> pendingReads, Map<String, Object> pendingUnreads, Set<String> pendingBulkIds, bool isRefreshing
 });
 
 
@@ -293,10 +301,11 @@ class __$NoticesStateCopyWithImpl<$Res>
 
 /// Create a copy of NoticesState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? feed = null,Object? pendingReads = null,Object? pendingBulkIds = null,Object? isRefreshing = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? feed = null,Object? pendingReads = null,Object? pendingUnreads = null,Object? pendingBulkIds = null,Object? isRefreshing = null,}) {
   return _then(_NoticesState(
 feed: null == feed ? _self.feed : feed // ignore: cast_nullable_to_non_nullable
 as NoticeFeed,pendingReads: null == pendingReads ? _self._pendingReads : pendingReads // ignore: cast_nullable_to_non_nullable
+as Map<String, Object>,pendingUnreads: null == pendingUnreads ? _self._pendingUnreads : pendingUnreads // ignore: cast_nullable_to_non_nullable
 as Map<String, Object>,pendingBulkIds: null == pendingBulkIds ? _self._pendingBulkIds : pendingBulkIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
 as bool,
