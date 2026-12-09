@@ -132,3 +132,8 @@ Next is phase 2: the mock API, with the 12 notices in English and Bangla, read f
 ## 6. Phase 4
 
 > Go ahead
+
+## 7. Review Codex work and polish the UI (Claude Code)
+
+> I did some wok using CodeX too.  I think, codex complete phase 2. So check and continue work. The UI should acctractive and modern.
+> Leave commit with little features with just a singe small one line text.
