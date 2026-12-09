@@ -116,6 +116,22 @@ void main() {
     expect(repository.readCalls, ['exam', 'exam']);
   });
 
+  testWidgets('shows an attachment chip only when a notice has a link', (
+    tester,
+  ) async {
+    await showBoard(tester);
+    expect(find.text('exam-routine.pdf'), findsNothing);
+
+    await tester.tap(find.text(examTitle));
+    await tester.pumpAndSettle();
+    expect(find.text('exam-routine.pdf'), findsOneWidget);
+
+    await tester.tap(find.text('New live class added'));
+    await tester.pumpAndSettle();
+    expect(find.text('exam-routine.pdf'), findsNothing);
+    expect(find.byIcon(Icons.attach_file_rounded), findsNothing);
+  });
+
   testWidgets('keeps an opened unread card visible until refresh', (
     tester,
   ) async {

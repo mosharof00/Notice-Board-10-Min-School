@@ -16,6 +16,7 @@ class NoticeCard extends StatelessWidget {
     required this.serverTime,
     required this.expanded,
     required this.onTap,
+    required this.onOpenLink,
     super.key,
   });
 
@@ -23,6 +24,7 @@ class NoticeCard extends StatelessWidget {
   final DateTime serverTime;
   final bool expanded;
   final VoidCallback onTap;
+  final ValueChanged<Uri> onOpenLink;
 
   static const Duration _animation = Duration(milliseconds: 240);
 
@@ -140,7 +142,12 @@ class NoticeCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (expanded) _NoticeBody(notice: notice, language: language),
+                  if (expanded)
+                    _NoticeBody(
+                      notice: notice,
+                      language: language,
+                      onOpenLink: onOpenLink,
+                    ),
                 ],
               ),
             ),
@@ -153,10 +160,15 @@ class NoticeCard extends StatelessWidget {
 
 /// The full text, revealed in place with a gentle fade.
 class _NoticeBody extends StatelessWidget {
-  const _NoticeBody({required this.notice, required this.language});
+  const _NoticeBody({
+    required this.notice,
+    required this.language,
+    required this.onOpenLink,
+  });
 
   final Notice notice;
   final String language;
+  final ValueChanged<Uri> onOpenLink;
 
   @override
   Widget build(BuildContext context) {
@@ -185,8 +197,41 @@ class _NoticeBody extends StatelessWidget {
               notice.body.forLanguage(language),
               style: context.textTheme.bodyLarge,
             ),
+            if (notice.link case final link?)
+              AttachmentChip(link: link, onOpen: () => onOpenLink(link)),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Shown when a notice links to a file, labelled with the file name.
+class AttachmentChip extends StatelessWidget {
+  const AttachmentChip({required this.link, required this.onOpen, super.key});
+
+  final Uri link;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.tr(LocaleKeys.attachment_label);
+    final fileName = link.pathSegments.lastWhere(
+      (segment) => segment.isNotEmpty,
+      orElse: () => link.host,
+    );
+
+    return Semantics(
+      label: '$label: $fileName',
+      button: true,
+      excludeSemantics: true,
+      child: ActionChip(
+        avatar: Icon(
+          Icons.attach_file_rounded,
+          color: context.colors.brandStrong,
+        ),
+        label: Text(fileName),
+        onPressed: onOpen,
       ),
     );
   }

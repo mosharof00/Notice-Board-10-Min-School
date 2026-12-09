@@ -17,6 +17,7 @@ final sampleFeed = NoticeFeed(
       ),
       publishedAt: DateTime(2026, 12, 9, 10),
       isRead: false,
+      link: Uri.parse('https://example.com/files/exam-routine.pdf'),
     ),
     Notice(
       id: 'class',

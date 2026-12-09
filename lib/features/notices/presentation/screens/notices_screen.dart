@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/errors/app_failure.dart';
 import '../../../../core/l10n/failure_messages.dart';
@@ -116,6 +117,7 @@ class NoticesScreen extends ConsumerWidget {
                             serverTime: data.feed.serverTime,
                             expanded: view.expandedId == notice.id,
                             onTap: () => _toggleNotice(context, ref, notice),
+                            onOpenLink: (link) => _openLink(context, link),
                           );
                         },
                       ),
@@ -183,6 +185,20 @@ class NoticesScreen extends ConsumerWidget {
         LocaleKeys.feedback_mark_all_failed,
         () => _markAllRead(context, ref),
       );
+    }
+  }
+
+  Future<void> _openLink(BuildContext context, Uri link) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final failedMessage = context.tr(LocaleKeys.feedback_link_failed);
+    final opened = await launchUrl(
+      link,
+      mode: LaunchMode.externalApplication,
+    ).catchError((Object _) => false);
+    if (!opened) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(failedMessage)));
     }
   }
 
