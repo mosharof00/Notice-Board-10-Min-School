@@ -132,6 +132,28 @@ void main() {
     expect(find.byIcon(Icons.attach_file_rounded), findsNothing);
   });
 
+  testWidgets('swipes toggle read state and offer undo', (tester) async {
+    await showBoard(tester);
+    expect(unreadBadge(2), findsOneWidget);
+
+    await tester.drag(find.text('Holiday notice'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(unreadBadge(3), findsOneWidget);
+    expect(find.text('Marked as unread'), findsOneWidget);
+    expect(repository.unreadCalls, ['holiday']);
+
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(unreadBadge(2), findsOneWidget);
+    expect(repository.readCalls, ['holiday']);
+
+    await tester.drag(find.text(examTitle), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(unreadBadge(1), findsOneWidget);
+    expect(find.text('Marked as read'), findsOneWidget);
+    expect(find.text(examTitle), findsOneWidget);
+  });
+
   testWidgets('keeps an opened unread card visible until refresh', (
     tester,
   ) async {

@@ -16,6 +16,10 @@
       "other": "{} unread notices"
     }
   },
+  "actions": {
+    "mark_read": "Mark as read",
+    "mark_unread": "Mark as unread"
+  },
   "filters": {
     "all": "All",
     "unread": "Unread"

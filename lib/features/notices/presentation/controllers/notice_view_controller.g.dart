@@ -42,7 +42,7 @@ final class NoticeViewControllerProvider
 }
 
 String _$noticeViewControllerHash() =>
-    r'dc213f2964ef96c6a3815e0995532cd23e4e245b';
+    r'3c4a11cceb385caee5bb79eb6a40943eede542cc';
 
 abstract class _$NoticeViewController extends $Notifier<NoticeViewState> {
   NoticeViewState build();

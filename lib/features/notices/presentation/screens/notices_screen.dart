@@ -19,6 +19,7 @@ import '../widgets/notice_card.dart';
 import '../widgets/notice_filter_bar.dart';
 import '../widgets/notice_list_skeleton.dart';
 import '../widgets/notices_header.dart';
+import '../widgets/swipe_to_toggle_read.dart';
 
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
@@ -111,13 +112,18 @@ class NoticesScreen extends ConsumerWidget {
                             SizedBox(height: spacing.md),
                         itemBuilder: (_, index) {
                           final notice = visible[index];
-                          return NoticeCard(
+                          return SwipeToToggleRead(
                             key: ValueKey(notice.id),
-                            notice: notice,
-                            serverTime: data.feed.serverTime,
-                            expanded: view.expandedId == notice.id,
-                            onTap: () => _toggleNotice(context, ref, notice),
-                            onOpenLink: (link) => _openLink(context, link),
+                            noticeId: notice.id,
+                            isRead: notice.isRead,
+                            onToggle: () => _swipeToggle(context, ref, notice),
+                            child: NoticeCard(
+                              notice: notice,
+                              serverTime: data.feed.serverTime,
+                              expanded: view.expandedId == notice.id,
+                              onTap: () => _toggleNotice(context, ref, notice),
+                              onOpenLink: (link) => _openLink(context, link),
+                            ),
                           );
                         },
                       ),
@@ -175,6 +181,77 @@ class NoticesScreen extends ConsumerWidget {
     }
   }
 
+  Future<void> _markUnread(
+    BuildContext context,
+    WidgetRef ref,
+    String id,
+  ) async {
+    final result = await ref
+        .read(noticesControllerProvider.notifier)
+        .markUnread(id);
+    if (context.mounted && result == NoticeActionResult.failed) {
+      _showRetry(
+        context,
+        LocaleKeys.feedback_mark_unread_failed,
+        () => _markUnread(context, ref, id),
+      );
+    }
+  }
+
+  /// Swipe flips the read state and offers Undo; a failed save rolls back
+  /// and offers Retry instead.
+  Future<void> _swipeToggle(
+    BuildContext context,
+    WidgetRef ref,
+    Notice notice,
+  ) async {
+    unawaited(HapticFeedback.lightImpact());
+    final controller = ref.read(noticesControllerProvider.notifier);
+    final id = notice.id;
+
+    if (notice.isRead) {
+      final result = await controller.markUnread(id);
+      if (!context.mounted) return;
+      switch (result) {
+        case NoticeActionResult.succeeded:
+          _showUndo(
+            context,
+            LocaleKeys.feedback_marked_unread,
+            () => _markRead(context, ref, id),
+          );
+        case NoticeActionResult.failed:
+          _showRetry(
+            context,
+            LocaleKeys.feedback_mark_unread_failed,
+            () => _markUnread(context, ref, id),
+          );
+        case NoticeActionResult.ignored:
+          break;
+      }
+      return;
+    }
+
+    ref.read(noticeViewControllerProvider.notifier).keepVisible(id);
+    final result = await controller.markRead(id);
+    if (!context.mounted) return;
+    switch (result) {
+      case NoticeActionResult.succeeded:
+        _showUndo(
+          context,
+          LocaleKeys.feedback_marked_read,
+          () => _markUnread(context, ref, id),
+        );
+      case NoticeActionResult.failed:
+        _showRetry(
+          context,
+          LocaleKeys.feedback_mark_read_failed,
+          () => _markRead(context, ref, id),
+        );
+      case NoticeActionResult.ignored:
+        break;
+    }
+  }
+
   Future<void> _markAllRead(BuildContext context, WidgetRef ref) async {
     final result = await ref
         .read(noticesControllerProvider.notifier)
@@ -200,6 +277,20 @@ class NoticesScreen extends ConsumerWidget {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(failedMessage)));
     }
+  }
+
+  void _showUndo(BuildContext context, String messageKey, VoidCallback undo) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.tr(messageKey)),
+          action: SnackBarAction(
+            label: context.tr(LocaleKeys.common_undo),
+            onPressed: undo,
+          ),
+        ),
+      );
   }
 
   void _showRetry(BuildContext context, String messageKey, VoidCallback retry) {

@@ -37,6 +37,17 @@ class NoticeViewController extends _$NoticeViewController {
     return opening;
   }
 
+  /// Keeps a notice in the Unread view after it is read in place, so the list
+  /// doesn't jump under the student's finger.
+  void keepVisible(String id) {
+    if (state.filter != NoticeFilter.unread) return;
+    state = (
+      filter: state.filter,
+      expandedId: state.expandedId,
+      stickyIds: Set.unmodifiable({...state.stickyIds, id}),
+    );
+  }
+
   void clearStickyNotices() {
     state = (
       filter: state.filter,

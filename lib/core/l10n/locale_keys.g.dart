@@ -14,6 +14,9 @@ abstract class LocaleKeys {
   static const notices_new_label = 'notices.new_label';
   static const notices_unread_count = 'notices.unread_count';
   static const notices = 'notices';
+  static const actions_mark_read = 'actions.mark_read';
+  static const actions_mark_unread = 'actions.mark_unread';
+  static const actions = 'actions';
   static const filters_all = 'filters.all';
   static const filters_unread = 'filters.unread';
   static const filters = 'filters';
