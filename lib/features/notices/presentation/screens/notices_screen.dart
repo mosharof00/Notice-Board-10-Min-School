@@ -34,19 +34,7 @@ class NoticesScreen extends ConsumerWidget {
     final spacing = context.spacing;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.tr(LocaleKeys.notices_title)),
-        actions: [
-          IconButton(
-            tooltip: context.tr(LocaleKeys.settings_title),
-            icon: const Icon(Icons.tune_rounded),
-            onPressed: () => showSettingsSheet(context),
-          ),
-          SizedBox(width: spacing.xs),
-        ],
-      ),
       body: SafeArea(
-        top: false,
         bottom: false,
         child: Align(
           alignment: Alignment.topCenter,
@@ -58,32 +46,30 @@ class NoticesScreen extends ConsumerWidget {
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
+                  NoticesAppBar(
+                    unreadCount: data == null ? null : unread,
+                    onMarkAllRead:
+                        data == null || unread == 0 || data.isMarkingAll
+                        ? null
+                        : () => _markAllRead(context, ref),
+                    onOpenSettings: () => showSettingsSheet(context),
+                  ),
                   if (data != null)
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        spacing.lg,
-                        spacing.xs,
-                        spacing.lg,
-                        spacing.md,
-                      ),
-                      sliver: SliverToBoxAdapter(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          spacing: spacing.sm,
-                          children: [
-                            NoticesHeader(
-                              unreadCount: unread,
-                              onMarkAllRead: unread == 0 || data.isMarkingAll
-                                  ? null
-                                  : () => _markAllRead(context, ref),
-                            ),
-                            NoticeFilterBar(
-                              selected: view.filter,
-                              onSelected: ref
-                                  .read(noticeViewControllerProvider.notifier)
-                                  .selectFilter,
-                            ),
-                          ],
+                    PinnedHeaderSliver(
+                      child: ColoredBox(
+                        color: context.theme.scaffoldBackgroundColor,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            top: spacing.xs,
+                            bottom: spacing.md,
+                          ),
+                          child: NoticeFilterBar(
+                            selected: view.filter,
+                            unreadCount: unread,
+                            onSelected: ref
+                                .read(noticeViewControllerProvider.notifier)
+                                .selectFilter,
+                          ),
                         ),
                       ),
                     ),

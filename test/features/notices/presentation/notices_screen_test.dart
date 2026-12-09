@@ -7,6 +7,7 @@ import 'package:notice_board/core/l10n/app_locales.dart';
 import 'package:notice_board/features/notices/domain/notice.dart';
 import 'package:notice_board/features/notices/domain/notice_repository.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_list_skeleton.dart';
+import 'package:notice_board/features/notices/presentation/widgets/notices_header.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../helpers/fake_notice_repository.dart';
@@ -16,6 +17,12 @@ void main() {
   const examTitle = 'Exam routine published';
   const examBody = 'Check the date and time for each subject.';
   final skeleton = find.byType(NoticeListSkeleton);
+
+  /// The badge beside the title, showing exactly [count].
+  Finder unreadBadge(Object count) => find.descendant(
+    of: find.byType(UnreadBadge),
+    matching: find.text('$count'),
+  );
   late FakeNoticeRepository repository;
 
   setUp(() => repository = FakeNoticeRepository(sampleFeed));
@@ -52,7 +59,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(skeleton, findsNothing);
     expect(find.text(examTitle), findsOneWidget);
-    expect(find.text('2 unread notices'), findsOneWidget);
+    expect(unreadBadge(2), findsOneWidget);
   });
 
   testWidgets('shows an offline error and retries on request', (tester) async {
@@ -92,19 +99,19 @@ void main() {
     await tester.tap(find.text(examTitle));
     await tester.pumpAndSettle();
     expect(find.text(examBody), findsOneWidget);
-    expect(find.text('1 unread notice'), findsOneWidget);
+    expect(unreadBadge(1), findsOneWidget);
     expect(repository.readCalls, ['exam']);
 
     save.completeError(const ServerFailure());
     await tester.pumpAndSettle();
     expect(find.text('Couldn\'t mark as read'), findsOneWidget);
-    expect(find.text('2 unread notices'), findsOneWidget);
+    expect(unreadBadge(2), findsOneWidget);
     expect(find.text(examBody), findsOneWidget);
 
     repository.onRead = null;
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
-    expect(find.text('1 unread notice'), findsOneWidget);
+    expect(unreadBadge(1), findsOneWidget);
     expect(find.text(examBody), findsOneWidget);
     expect(repository.readCalls, ['exam', 'exam']);
   });
@@ -125,7 +132,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(examTitle), findsOneWidget);
     expect(find.text(examBody), findsOneWidget);
-    expect(find.text('0 unread notices'), findsOneWidget);
+    expect(unreadBadge(0), findsOneWidget);
 
     await pullToRefresh(tester);
     await tester.pumpAndSettle();
@@ -143,19 +150,19 @@ void main() {
 
       await tester.tap(action);
       await tester.pumpAndSettle();
-      expect(find.text('0 unread notices'), findsOneWidget);
+      expect(unreadBadge(0), findsOneWidget);
       expect(tester.widget<TextButton>(action).onPressed, isNull);
 
       save.completeError(const ServerFailure());
       await tester.pumpAndSettle();
       expect(find.text('Couldn\'t mark all as read'), findsOneWidget);
-      expect(find.text('2 unread notices'), findsOneWidget);
+      expect(unreadBadge(2), findsOneWidget);
       expect(tester.widget<TextButton>(action).onPressed, isNotNull);
 
       repository.onMarkAll = null;
       await tester.tap(find.text('Retry'));
       await tester.pumpAndSettle();
-      expect(find.text('0 unread notices'), findsOneWidget);
+      expect(unreadBadge(0), findsOneWidget);
       expect(tester.widget<TextButton>(action).onPressed, isNull);
       expect(repository.markAllCalls, [
         {'exam', 'class'},
@@ -207,7 +214,7 @@ void main() {
       overrides: [noticeRepositoryProvider.overrideWithValue(repository)],
     );
     final title = find.text('পরীক্ষার সময়সূচি প্রকাশিত হয়েছে');
-    expect(find.text('২টি অপঠিত নোটিশ'), findsOneWidget);
+    expect(unreadBadge('২'), findsOneWidget);
     expect(Theme.of(tester.element(title)).brightness, Brightness.dark);
 
     final unreadSemantics = find.byWidgetPredicate(
