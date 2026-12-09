@@ -137,3 +137,7 @@ Next is phase 2: the mock API, with the 12 notices in English and Bangla, read f
 
 > I did some wok using CodeX too.  I think, codex complete phase 2. So check and continue work. The UI should acctractive and modern.
 > Leave commit with little features with just a singe small one line text.
+
+## 8. Phase 6: quality and polish (Claude Code)
+
+> go for phase 6. You can use 10 minute school related icons from online to use in the app.
