@@ -1,0 +1,128 @@
+{
+  "server_time": "2026-03-18T11:45:00+06:00",
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "2026-03-17T09:45:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "2026-03-15T11:59:59+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "2026-03-17T16:00:01+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "2026-03-15T17:30:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "2026-03-16T19:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার সময়সূচি প্রকাশিত হয়েছে",
+      "body_en": "The next model test schedule is ready. Open the attachment to check the date and start time for each subject.",
+      "body_bn": "পরবর্তী মডেল টেস্টের সময়সূচি প্রকাশিত হয়েছে। বিষয়ভিত্তিক তারিখ ও শুরুর সময় জানতে সংযুক্তিটি দেখুন।",
+      "published_at": "2026-03-18T09:45:00+06:00",
+      "is_read": false,
+      "link": "https://example.com/notice-board/exam-routine.pdf"
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "A Science revision class has been added for Thursday at 6 PM. Bring your questions from the Electricity chapter.",
+      "body_bn": "বৃহস্পতিবার সন্ধ্যা ৬টায় বিজ্ঞানের একটি পুনরালোচনা ক্লাস যোগ হয়েছে। বিদ্যুৎ অধ্যায় থেকে তোমার প্রশ্নগুলো নিয়ে এসো।",
+      "published_at": "2026-03-17T17:00:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি জমা দেওয়ার অনুস্মারক",
+      "body_en": "Please pay this month's course fee by Friday. If you have already paid, keep your receipt for reference.",
+      "body_bn": "শুক্রবারের মধ্যে এই মাসের কোর্স ফি জমা দিন। ফি দেওয়া হয়ে থাকলে রসিদটি সংরক্ষণ করুন।",
+      "published_at": "2026-03-16T10:30:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Math practice sheet",
+      "title_bn": "গণিতের অনুশীলনী",
+      "body_en": "Try questions 1–8 on fractions before the next Math class. We'll go through the answers together.",
+      "body_bn": "পরের গণিত ক্লাসের আগে ভগ্নাংশের ১ থেকে ৮ নম্বর প্রশ্নগুলো সমাধানের চেষ্টা করো। ক্লাসে আমরা একসঙ্গে উত্তরগুলো দেখব।",
+      "published_at": "2026-03-14T15:00:00+06:00",
+      "is_read": true,
+      "link": "https://example.com/notice-board/fractions-practice.pdf"
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Model Test 1 results",
+      "title_bn": "মডেল টেস্ট ১-এর ফলাফল",
+      "body_en": "Model Test 1 results are available in your course dashboard. Review the explanations for the questions you missed before the next test.",
+      "body_bn": "কোর্স ড্যাশবোর্ডে মডেল টেস্ট ১-এর ফলাফল দেখা যাচ্ছে। পরের পরীক্ষার আগে যেসব প্রশ্নে ভুল হয়েছে, সেগুলোর ব্যাখ্যা দেখে নাও।",
+      "published_at": "2026-03-13T12:00:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Weekly study guide",
+      "title_bn": "সাপ্তাহিক পড়ার নির্দেশিকা",
+      "body_en": "This week's study guide lists the chapters to review and suggested practice for each day.",
+      "body_bn": "এই সপ্তাহের পড়ার নির্দেশিকায় প্রতিদিনের জন্য পুনরালোচনার অধ্যায় ও অনুশীলনের পরামর্শ দেওয়া আছে।",
+      "published_at": "2026-03-12T09:00:00+06:00",
+      "is_read": true,
+      "link": "https://example.com/notice-board/weekly-study-guide.pdf"
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Quiz submission window",
+      "title_bn": "কুইজ জমা দেওয়ার সময়সীমা",
+      "body_en": "The English grammar quiz stays open until 9 PM on Saturday. Submit your answers before the quiz closes.",
+      "body_bn": "ইংরেজি ব্যাকরণের কুইজ শনিবার রাত ৯টা পর্যন্ত খোলা থাকবে। সময় শেষ হওয়ার আগে উত্তর জমা দাও।",
+      "published_at": "2026-03-11T14:30:00+06:00",
+      "is_read": true
+    }
+  ]
+}

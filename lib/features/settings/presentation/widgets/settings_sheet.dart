@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/app_locales.dart';
 import '../../../../core/l10n/locale_keys.g.dart';
 import '../../../../core/theme/theme_context.dart';
+import '../../../../mock_backend/mock_backend_controls.dart';
 import '../../domain/theme_preference.dart';
 import '../controllers/theme_preference_controller.dart';
 
@@ -12,6 +14,7 @@ Future<void> showSettingsSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    useSafeArea: true,
     builder: (_) => const SettingsSheet(),
   );
 }
@@ -80,9 +83,59 @@ class SettingsSheet extends ConsumerWidget {
                   .read(themePreferenceControllerProvider.notifier)
                   .select(selection.single),
             ),
+            if (kDebugMode) ...[
+              SizedBox(height: spacing.xl),
+              const _MockBackendSettings(),
+            ],
           ],
         ),
       ),
+    );
+  }
+}
+
+class _MockBackendSettings extends ConsumerWidget {
+  const _MockBackendSettings();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final controls = ref.watch(mockBackendControlsProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionLabel(context.tr(LocaleKeys.debug_title)),
+        Text(
+          context.tr(LocaleKeys.debug_hint),
+          style: context.textTheme.bodySmall,
+        ),
+        ValueListenableBuilder(
+          valueListenable: controls.actions,
+          builder: (context, armedActions, _) {
+            return Column(
+              children: [
+                for (final action in MockAction.values)
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      context.tr(switch (action) {
+                        MockAction.failNextLoad =>
+                          LocaleKeys.debug_fail_next_load,
+                        MockAction.failNextSave =>
+                          LocaleKeys.debug_fail_next_save,
+                        MockAction.returnEmptyList =>
+                          LocaleKeys.debug_force_empty,
+                      }),
+                    ),
+                    value: armedActions.contains(action),
+                    onChanged: (armed) =>
+                        controls.setArmed(action, armed: armed),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }
