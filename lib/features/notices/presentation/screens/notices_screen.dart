@@ -34,6 +34,9 @@ class NoticesScreen extends ConsumerWidget {
     final unread = ref.watch(unreadCountProvider);
     final visible = ref.watch(visibleNoticesProvider);
     final spacing = context.spacing;
+    // Like the wireframe, an empty board shows just the title: no badge,
+    // filters or "Mark all read" until there is something to act on.
+    final hasNotices = data != null && data.feed.notices.isNotEmpty;
 
     return Scaffold(
       body: SafeArea(
@@ -49,14 +52,14 @@ class NoticesScreen extends ConsumerWidget {
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
                   NoticesAppBar(
-                    unreadCount: data == null ? null : unread,
+                    unreadCount: hasNotices ? unread : null,
                     onMarkAllRead:
-                        data == null || unread == 0 || data.isMarkingAll
+                        !hasNotices || unread == 0 || data.isMarkingAll
                         ? null
                         : () => _markAllRead(context, ref),
                     onOpenSettings: () => showSettingsSheet(context),
                   ),
-                  if (data != null)
+                  if (hasNotices)
                     PinnedHeaderSliver(
                       child: ColoredBox(
                         color: context.theme.scaffoldBackgroundColor,
