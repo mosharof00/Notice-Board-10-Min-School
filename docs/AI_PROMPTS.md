@@ -122,3 +122,9 @@ Your prompts so far are logged word for word in \`docs/AI_PROMPTS.md\`.\
 \
 Next is phase 2: the mock API, with the 12 notices in English and Bangla, read flags kept in memory, and the switches that make the next load or save fail.
 ````
+
+## 5. Phase 3
+
+> `Ok go for the next phase, but make sre test it yourself too. `
+
+> Ok go for the next phase, but make sre test it yourself too. Also, commit them every little feature with a simple plain single line text.
