@@ -1,0 +1,91 @@
+{
+  "app": {
+    "title": "Notice Board"
+  },
+  "common": {
+    "retry": "Retry",
+    "undo": "Undo"
+  },
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "new_label": "New",
+    "unread_count": {
+      "one": "{} unread notice",
+      "other": "{} unread notices"
+    }
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread"
+  },
+  "category": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "states": {
+    "empty_title": "No notices yet",
+    "empty_message": "New notices from your school show up here",
+    "caught_up_title": "You're all caught up",
+    "caught_up_message": "No unread notices right now.",
+    "category_empty_title": "Nothing here yet",
+    "category_empty_message": "Notices in this category will show up here",
+    "error_title": "Couldn't load notices",
+    "error_network": "Check your connection and try again.",
+    "error_server": "Something went wrong on our side. Please try again."
+  },
+  "feedback": {
+    "mark_read_failed": "Couldn't mark as read",
+    "mark_unread_failed": "Couldn't mark as unread",
+    "mark_all_failed": "Couldn't mark all as read",
+    "refresh_failed": "Couldn't refresh. Showing your saved notices.",
+    "marked_read": "Marked as read",
+    "marked_unread": "Marked as unread",
+    "link_failed": "Couldn't open the attachment"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": {
+      "one": "{} min ago",
+      "other": "{} min ago"
+    },
+    "hours_ago": {
+      "one": "{} h ago",
+      "other": "{} h ago"
+    },
+    "yesterday": "Yesterday"
+  },
+  "a11y": {
+    "unread_notice": "Unread notice",
+    "read_notice": "Read notice",
+    "open_hint": "Opens the notice",
+    "close_hint": "Closes the notice"
+  },
+  "attachment": {
+    "label": "Attachment"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark"
+  },
+  "language": {
+    "english": "English",
+    "bangla": "বাংলা"
+  },
+  "debug": {
+    "title": "Developer tools",
+    "hint": "Each switch fires once, then turns itself off.",
+    "fail_next_load": "Fail next load",
+    "fail_next_save": "Fail next save",
+    "force_empty": "Return an empty list"
+  },
+  "errors": {
+    "page_not_found": "Page not found",
+    "back_home": "Back to notices"
+  }
+}

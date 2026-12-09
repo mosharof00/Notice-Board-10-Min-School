@@ -1,0 +1,91 @@
+{
+  "app": {
+    "title": "নোটিশ বোর্ড"
+  },
+  "common": {
+    "retry": "আবার চেষ্টা করুন",
+    "undo": "ফিরিয়ে নিন"
+  },
+  "notices": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পঠিত করুন",
+    "new_label": "নতুন",
+    "unread_count": {
+      "one": "{}টি অপঠিত নোটিশ",
+      "other": "{}টি অপঠিত নোটিশ"
+    }
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "অপঠিত"
+  },
+  "category": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "states": {
+    "empty_title": "এখনো কোনো নোটিশ নেই",
+    "empty_message": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caught_up_title": "সব নোটিশ পড়া হয়ে গেছে",
+    "caught_up_message": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই।",
+    "category_empty_title": "এখানে এখনো কিছু নেই",
+    "category_empty_message": "এই বিভাগের নোটিশ এখানে দেখা যাবে",
+    "error_title": "নোটিশ লোড করা যায়নি",
+    "error_network": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    "error_server": "আমাদের দিক থেকে একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+  },
+  "feedback": {
+    "mark_read_failed": "পঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "mark_unread_failed": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "mark_all_failed": "সব নোটিশ পঠিত করা যায়নি",
+    "refresh_failed": "রিফ্রেশ করা যায়নি। আগের নোটিশগুলো দেখানো হচ্ছে।",
+    "marked_read": "পঠিত হিসেবে চিহ্নিত হয়েছে",
+    "marked_unread": "অপঠিত হিসেবে চিহ্নিত হয়েছে",
+    "link_failed": "সংযুক্তিটি খোলা যায়নি"
+  },
+  "time": {
+    "just_now": "এইমাত্র",
+    "minutes_ago": {
+      "one": "{} মিনিট আগে",
+      "other": "{} মিনিট আগে"
+    },
+    "hours_ago": {
+      "one": "{} ঘণ্টা আগে",
+      "other": "{} ঘণ্টা আগে"
+    },
+    "yesterday": "গতকাল"
+  },
+  "a11y": {
+    "unread_notice": "অপঠিত নোটিশ",
+    "read_notice": "পঠিত নোটিশ",
+    "open_hint": "নোটিশটি খোলে",
+    "close_hint": "নোটিশটি বন্ধ করে"
+  },
+  "attachment": {
+    "label": "সংযুক্তি"
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "language": "ভাষা",
+    "theme": "থিম",
+    "theme_system": "সিস্টেম",
+    "theme_light": "লাইট",
+    "theme_dark": "ডার্ক"
+  },
+  "language": {
+    "english": "English",
+    "bangla": "বাংলা"
+  },
+  "debug": {
+    "title": "ডেভেলপার টুলস",
+    "hint": "প্রতিটি সুইচ একবার কাজ করে, তারপর নিজে থেকেই বন্ধ হয়ে যায়।",
+    "fail_next_load": "পরের লোড ব্যর্থ করুন",
+    "fail_next_save": "পরের সেভ ব্যর্থ করুন",
+    "force_empty": "খালি তালিকা দেখান"
+  },
+  "errors": {
+    "page_not_found": "পেজটি পাওয়া যায়নি",
+    "back_home": "নোটিশে ফিরে যান"
+  }
+}

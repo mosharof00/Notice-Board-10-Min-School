@@ -16,3 +16,7 @@ Every prompt given to the AI assistant (Claude Code) while building this project
 ## 2. Phase 0: clean the boilerplate
 
 > yes, start phase 0
+
+## 3. Phase 1: foundation
+
+> start phase 1

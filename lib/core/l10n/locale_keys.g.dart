@@ -1,0 +1,72 @@
+// DO NOT EDIT. This is code generated via package:easy_localization/generate.dart
+
+// ignore_for_file: constant_identifier_names
+
+abstract class LocaleKeys {
+  static const app_title = 'app.title';
+  static const app = 'app';
+  static const common_retry = 'common.retry';
+  static const common_undo = 'common.undo';
+  static const common = 'common';
+  static const notices_title = 'notices.title';
+  static const notices_mark_all_read = 'notices.mark_all_read';
+  static const notices_new_label = 'notices.new_label';
+  static const notices_unread_count = 'notices.unread_count';
+  static const notices = 'notices';
+  static const filters_all = 'filters.all';
+  static const filters_unread = 'filters.unread';
+  static const filters = 'filters';
+  static const category_exams = 'category.exams';
+  static const category_classes = 'category.classes';
+  static const category_general = 'category.general';
+  static const category = 'category';
+  static const states_empty_title = 'states.empty_title';
+  static const states_empty_message = 'states.empty_message';
+  static const states_caught_up_title = 'states.caught_up_title';
+  static const states_caught_up_message = 'states.caught_up_message';
+  static const states_category_empty_title = 'states.category_empty_title';
+  static const states_category_empty_message = 'states.category_empty_message';
+  static const states_error_title = 'states.error_title';
+  static const states_error_network = 'states.error_network';
+  static const states_error_server = 'states.error_server';
+  static const states = 'states';
+  static const feedback_mark_read_failed = 'feedback.mark_read_failed';
+  static const feedback_mark_unread_failed = 'feedback.mark_unread_failed';
+  static const feedback_mark_all_failed = 'feedback.mark_all_failed';
+  static const feedback_refresh_failed = 'feedback.refresh_failed';
+  static const feedback_marked_read = 'feedback.marked_read';
+  static const feedback_marked_unread = 'feedback.marked_unread';
+  static const feedback_link_failed = 'feedback.link_failed';
+  static const feedback = 'feedback';
+  static const time_just_now = 'time.just_now';
+  static const time_minutes_ago = 'time.minutes_ago';
+  static const time_hours_ago = 'time.hours_ago';
+  static const time_yesterday = 'time.yesterday';
+  static const time = 'time';
+  static const a11y_unread_notice = 'a11y.unread_notice';
+  static const a11y_read_notice = 'a11y.read_notice';
+  static const a11y_open_hint = 'a11y.open_hint';
+  static const a11y_close_hint = 'a11y.close_hint';
+  static const a11y = 'a11y';
+  static const attachment_label = 'attachment.label';
+  static const attachment = 'attachment';
+  static const settings_title = 'settings.title';
+  static const settings_language = 'settings.language';
+  static const settings_theme = 'settings.theme';
+  static const settings_theme_system = 'settings.theme_system';
+  static const settings_theme_light = 'settings.theme_light';
+  static const settings_theme_dark = 'settings.theme_dark';
+  static const settings = 'settings';
+  static const language_english = 'language.english';
+  static const language_bangla = 'language.bangla';
+  static const language = 'language';
+  static const debug_title = 'debug.title';
+  static const debug_hint = 'debug.hint';
+  static const debug_fail_next_load = 'debug.fail_next_load';
+  static const debug_fail_next_save = 'debug.fail_next_save';
+  static const debug_force_empty = 'debug.force_empty';
+  static const debug = 'debug';
+  static const errors_page_not_found = 'errors.page_not_found';
+  static const errors_back_home = 'errors.back_home';
+  static const errors = 'errors';
+}
