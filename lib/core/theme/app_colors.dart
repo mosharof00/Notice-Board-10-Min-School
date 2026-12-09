@@ -17,6 +17,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.snackbarBackground,
     required this.snackbarForeground,
     required this.snackbarAction,
+    required this.cardShadow,
   });
 
   static const light = AppColors(
@@ -30,6 +31,7 @@ class AppColors extends ThemeExtension<AppColors> {
     snackbarBackground: AppPalette.ink,
     snackbarForeground: AppPalette.mist,
     snackbarAction: AppPalette.amber,
+    cardShadow: Color(0x140F2530),
   );
 
   static const dark = AppColors(
@@ -43,6 +45,7 @@ class AppColors extends ThemeExtension<AppColors> {
     snackbarBackground: AppPalette.mist,
     snackbarForeground: AppPalette.ink,
     snackbarAction: AppPalette.amberDeep,
+    cardShadow: Color(0x66000000),
   );
 
   /// Accessible brand tone for small text and filled controls with labels.
@@ -61,6 +64,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color snackbarForeground;
   final Color snackbarAction;
 
+  /// Soft shadow that lifts unread cards above read ones.
+  final Color cardShadow;
+
   @override
   AppColors copyWith({
     Color? brandStrong,
@@ -73,6 +79,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? snackbarBackground,
     Color? snackbarForeground,
     Color? snackbarAction,
+    Color? cardShadow,
   }) {
     return AppColors(
       brandStrong: brandStrong ?? this.brandStrong,
@@ -85,6 +92,7 @@ class AppColors extends ThemeExtension<AppColors> {
       snackbarBackground: snackbarBackground ?? this.snackbarBackground,
       snackbarForeground: snackbarForeground ?? this.snackbarForeground,
       snackbarAction: snackbarAction ?? this.snackbarAction,
+      cardShadow: cardShadow ?? this.cardShadow,
     );
   }
 
@@ -114,6 +122,7 @@ class AppColors extends ThemeExtension<AppColors> {
         t,
       )!,
       snackbarAction: Color.lerp(snackbarAction, other.snackbarAction, t)!,
+      cardShadow: Color.lerp(cardShadow, other.cardShadow, t)!,
     );
   }
 }

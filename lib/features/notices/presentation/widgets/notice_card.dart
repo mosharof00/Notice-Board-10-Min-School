@@ -6,6 +6,10 @@ import '../../../../core/l10n/relative_time_text.dart';
 import '../../../../core/theme/theme_context.dart';
 import '../../domain/notice.dart';
 
+/// A notice that opens in place. Unread notices stand out through several
+/// cues at once, so colour is never the only signal: a semibold title, a
+/// "New" label with a dot, an accent bar, a filled icon and a raised card.
+/// Read notices recede: flat card, regular weight, muted text.
 class NoticeCard extends StatelessWidget {
   const NoticeCard({
     required this.notice,
@@ -20,119 +24,198 @@ class NoticeCard extends StatelessWidget {
   final bool expanded;
   final VoidCallback onTap;
 
+  static const Duration _animation = Duration(milliseconds: 240);
+
   @override
   Widget build(BuildContext context) {
     final unread = !notice.isRead;
     final spacing = context.spacing;
+    final radius = context.radii.lgAll;
+    final colors = context.colors;
+    final scheme = context.colorScheme;
     final language = context.locale.languageCode;
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : _animation;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      color: unread ? context.colorScheme.surface : context.colors.readSurface,
-      child: Stack(
-        children: [
-          if (unread)
+    return AnimatedContainer(
+      duration: duration,
+      curve: Curves.easeOutCubic,
+      decoration: BoxDecoration(
+        color: unread ? scheme.surface : colors.readSurface,
+        borderRadius: radius,
+        border: Border.all(
+          color: expanded ? scheme.primary : scheme.outlineVariant,
+        ),
+        boxShadow: [
+          if (unread || expanded)
+            BoxShadow(
+              color: colors.cardShadow,
+              blurRadius: spacing.lg,
+              offset: Offset(0, spacing.xs),
+            ),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          children: [
             PositionedDirectional(
               start: 0,
               top: 0,
               bottom: 0,
-              width: spacing.xs,
-              child: ColoredBox(color: context.colors.brandStrong),
+              child: AnimatedContainer(
+                duration: duration,
+                width: unread ? spacing.xs : 0,
+                color: scheme.primary,
+              ),
             ),
-          AnimatedSize(
-            alignment: Alignment.topCenter,
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Semantics(
-                  button: true,
-                  expanded: expanded,
-                  value: context.tr(
-                    unread
-                        ? LocaleKeys.a11y_unread_notice
-                        : LocaleKeys.a11y_read_notice,
-                  ),
-                  hint: context.tr(
-                    expanded
-                        ? LocaleKeys.a11y_close_hint
-                        : LocaleKeys.a11y_open_hint,
-                  ),
-                  child: InkWell(
-                    onTap: onTap,
-                    child: Padding(
-                      padding: EdgeInsets.all(spacing.lg),
-                      child: Row(
-                        spacing: spacing.md,
-                        children: [
-                          CategoryIconTile(
-                            category: notice.category,
-                            unread: unread,
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: spacing.xs,
-                              children: [
-                                Text(
-                                  notice.title.forLanguage(language),
-                                  style: context.textTheme.titleMedium
-                                      ?.copyWith(
-                                        color: unread
-                                            ? context.colorScheme.onSurface
-                                            : context.colors.muted,
-                                        fontWeight: unread
-                                            ? FontWeight.w600
-                                            : FontWeight.w400,
-                                      ),
-                                ),
-                                _NoticeMeta(
-                                  category: notice.category,
-                                  time: context.relativeTime(
-                                    notice.publishedAt,
-                                    now: serverTime,
+            AnimatedSize(
+              alignment: Alignment.topCenter,
+              duration: duration,
+              curve: Curves.easeOutCubic,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(
+                    button: true,
+                    expanded: expanded,
+                    value: context.tr(
+                      unread
+                          ? LocaleKeys.a11y_unread_notice
+                          : LocaleKeys.a11y_read_notice,
+                    ),
+                    hint: context.tr(
+                      expanded
+                          ? LocaleKeys.a11y_close_hint
+                          : LocaleKeys.a11y_open_hint,
+                    ),
+                    child: InkWell(
+                      onTap: onTap,
+                      child: Padding(
+                        padding: EdgeInsets.all(spacing.lg),
+                        child: Row(
+                          spacing: spacing.md,
+                          children: [
+                            CategoryIconTile(
+                              category: notice.category,
+                              unread: unread,
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: spacing.xxs,
+                                children: [
+                                  Text(
+                                    notice.title.forLanguage(language),
+                                    maxLines: expanded ? null : 2,
+                                    overflow: expanded
+                                        ? TextOverflow.visible
+                                        : TextOverflow.ellipsis,
+                                    style: context.textTheme.titleMedium
+                                        ?.copyWith(
+                                          color: unread
+                                              ? scheme.onSurface
+                                              : colors.muted,
+                                          fontWeight: unread
+                                              ? FontWeight.w700
+                                              : FontWeight.w500,
+                                        ),
                                   ),
-                                  unread: unread,
-                                ),
-                              ],
+                                  _NoticeMeta(
+                                    category: notice.category,
+                                    time: context.relativeTime(
+                                      notice.publishedAt,
+                                      now: serverTime,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          ExcludeSemantics(
-                            child: Icon(
-                              expanded
-                                  ? Icons.keyboard_arrow_up_rounded
-                                  : Icons.keyboard_arrow_down_rounded,
-                              color: context.colors.muted,
-                            ),
-                          ),
-                        ],
+                            if (unread) const _NewLabel(),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-                if (expanded)
-                  Padding(
-                    padding: EdgeInsetsDirectional.fromSTEB(
-                      spacing.lg,
-                      0,
-                      spacing.lg,
-                      spacing.lg,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Divider(),
-                        Text(
-                          notice.body.forLanguage(language),
-                          style: context.textTheme.bodyLarge,
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
+                  if (expanded) _NoticeBody(notice: notice, language: language),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The full text, revealed in place with a gentle fade.
+class _NoticeBody extends StatelessWidget {
+  const _NoticeBody({required this.notice, required this.language});
+
+  final Notice notice;
+  final String language;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = context.spacing;
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : NoticeCard._animation,
+      builder: (context, opacity, child) =>
+          Opacity(opacity: opacity, child: child),
+      child: Padding(
+        padding: EdgeInsetsDirectional.fromSTEB(
+          spacing.lg,
+          0,
+          spacing.lg,
+          spacing.lg,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: spacing.md,
+          children: [
+            Divider(height: spacing.xxs),
+            Text(
+              notice.body.forLanguage(language),
+              style: context.textTheme.bodyLarge,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Text label plus dot, so "unread" never depends on colour alone.
+class _NewLabel extends StatelessWidget {
+  const _NewLabel();
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.colors.brandStrong;
+    final dot = context.spacing.sm;
+
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: context.spacing.xs + context.spacing.xxs,
+        children: [
+          Container(
+            width: dot,
+            height: dot,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          Text(
+            context.tr(LocaleKeys.notices_new_label),
+            style: context.textTheme.labelLarge?.copyWith(
+              color: color,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -156,20 +239,19 @@ class CategoryIconTile extends StatelessWidget {
     final icon = switch ((category, unread)) {
       (NoticeCategory.exams, true) => Icons.assignment_rounded,
       (NoticeCategory.exams, false) => Icons.assignment_outlined,
-      (NoticeCategory.classes, true) => Icons.video_camera_front_rounded,
-      (NoticeCategory.classes, false) => Icons.video_camera_front_outlined,
+      (NoticeCategory.classes, true) => Icons.videocam_rounded,
+      (NoticeCategory.classes, false) => Icons.videocam_outlined,
       (_, true) => Icons.campaign_rounded,
       (_, false) => Icons.campaign_outlined,
     };
+    final scheme = context.colorScheme;
 
     return ExcludeSemantics(
       child: Container(
         width: context.spacing.xxxl,
         height: context.spacing.xxxl,
         decoration: BoxDecoration(
-          color: unread
-              ? context.colorScheme.primaryContainer
-              : context.colorScheme.outlineVariant,
+          color: unread ? scheme.primaryContainer : scheme.outlineVariant,
           borderRadius: context.radii.mdAll,
         ),
         child: Icon(
@@ -181,16 +263,12 @@ class CategoryIconTile extends StatelessWidget {
   }
 }
 
+/// "2 h ago · Exams", as in the wireframe.
 class _NoticeMeta extends StatelessWidget {
-  const _NoticeMeta({
-    required this.category,
-    required this.time,
-    required this.unread,
-  });
+  const _NoticeMeta({required this.category, required this.time});
 
   final NoticeCategory category;
   final String time;
-  final bool unread;
 
   @override
   Widget build(BuildContext context) {
@@ -200,40 +278,10 @@ class _NoticeMeta extends StatelessWidget {
       NoticeCategory.general => LocaleKeys.category_general,
       NoticeCategory.unknown => null,
     };
-    final textStyle = context.textTheme.bodySmall?.copyWith(
-      color: context.colors.muted,
-    );
 
-    return Wrap(
-      spacing: context.spacing.sm,
-      runSpacing: context.spacing.xs,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Text(time, style: textStyle),
-        if (categoryKey != null)
-          Text(context.tr(categoryKey), style: textStyle),
-        if (unread)
-          ExcludeSemantics(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: context.colorScheme.primaryContainer,
-                borderRadius: context.radii.pillAll,
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: context.spacing.sm,
-                  vertical: context.spacing.xxs,
-                ),
-                child: Text(
-                  context.tr(LocaleKeys.notices_new_label),
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colors.brandStrong,
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
+    return Text(
+      [time, if (categoryKey != null) context.tr(categoryKey)].join(' · '),
+      style: context.textTheme.bodySmall?.copyWith(color: context.colors.muted),
     );
   }
 }
