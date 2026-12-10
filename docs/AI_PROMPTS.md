@@ -145,3 +145,7 @@ Next is phase 2: the mock API, with the 12 notices in English and Bangla, read f
 ## 9. Phase 7: push the project root, README and demo video (Claude Code)
 
 > By mistanekly I pushed root ten_min_school folder in my github repo, not the notice_board project root. So, please push the flutter project root folder notice_board in the repo first. And go for the last phase. Also, make a video  if you can. Make sure the redmi file will very organizely and easy to enderstandable, add some app screenshot too with it. @docs/IMPLEMENTATION_PLAN.md
+
+## 10. Phase 8: interview readiness (Claude Code)
+
+> go for phase 8
