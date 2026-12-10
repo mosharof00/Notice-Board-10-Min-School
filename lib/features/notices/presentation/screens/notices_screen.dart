@@ -146,12 +146,11 @@ class NoticesScreen extends ConsumerWidget {
     if (!context.mounted) return;
     if (result == NoticeActionResult.succeeded) {
       ref.read(noticeViewControllerProvider.notifier).clearStickyNotices();
-    } else if (result == NoticeActionResult.failed && previous != null) {
+    } else if (result == NoticeActionResult.failed &&
+        (previous?.feed.notices.isNotEmpty ?? false)) {
       _showRetry(
         context,
-        previous.feed.notices.isNotEmpty
-            ? LocaleKeys.feedback_refresh_failed
-            : LocaleKeys.states_error_title,
+        LocaleKeys.feedback_refresh_failed,
         () => _refresh(context, ref),
       );
     }

@@ -88,6 +88,25 @@ void main() {
     expect(find.text(examTitle), findsOneWidget);
   });
 
+  testWidgets('a failed refresh of an empty feed shows the error view', (
+    tester,
+  ) async {
+    repository.feed = sampleFeed.copyWith(notices: []);
+    await showBoard(tester);
+
+    repository.onFetch = () async => throw const NetworkFailure();
+    await pullToRefresh(tester);
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't load notices"), findsOneWidget);
+
+    repository
+      ..onFetch = null
+      ..feed = sampleFeed;
+    await tester.tap(find.text('Retry'));
+    await tester.pumpAndSettle();
+    expect(find.text(examTitle), findsOneWidget);
+  });
+
   testWidgets('expands in place, rolls back a failed save, and retries', (
     tester,
   ) async {

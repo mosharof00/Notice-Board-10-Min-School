@@ -59,7 +59,8 @@ class NoticesController extends _$NoticesController {
   }
 
   Future<NoticeActionResult> refresh() async {
-    final previous = state.value;
+    // From the error view, reload with skeletons rather than over stale data.
+    final previous = state.hasError ? null : state.value;
     if (state.isLoading || (previous?.isRefreshing ?? false)) {
       return NoticeActionResult.ignored;
     }
@@ -87,8 +88,10 @@ class NoticesController extends _$NoticesController {
     } catch (error, stackTrace) {
       if (!operationRef.mounted) return NoticeActionResult.ignored;
 
+      // Keep notices on screen if there are any; with nothing to keep, the
+      // full error view (with Retry) is more honest than an empty board.
       final current = state.value;
-      state = current == null
+      state = current == null || current.feed.notices.isEmpty
           ? AsyncError(error, stackTrace)
           : AsyncData(current.copyWith(isRefreshing: false));
       return NoticeActionResult.failed;
