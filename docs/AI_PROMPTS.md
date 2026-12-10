@@ -141,3 +141,7 @@ Next is phase 2: the mock API, with the 12 notices in English and Bangla, read f
 ## 8. Phase 6: quality and polish (Claude Code)
 
 > go for phase 6. You can use 10 minute school related icons from online to use in the app.
+
+## 9. Phase 7: push the project root, README and demo video (Claude Code)
+
+> By mistanekly I pushed root ten_min_school folder in my github repo, not the notice_board project root. So, please push the flutter project root folder notice_board in the repo first. And go for the last phase. Also, make a video  if you can. Make sure the redmi file will very organizely and easy to enderstandable, add some app screenshot too with it. @docs/IMPLEMENTATION_PLAN.md
